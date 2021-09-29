@@ -1,29 +1,29 @@
 
 一、字典有序了：
 
-# Dictionaries maintain their order and use 20 - 25% less memory
+`# Dictionaries maintain their order and use 20 - 25% less memory`
 
-my_dict = {'one': 1, 'two': 2, 'three': 3, 'four': 4,
-           'five': 5, 'six': 6, 'seven': 7, 'eight': 8,
-           'nine': 9, 'ten': 10}
+`my_dict = {'one': 1, 'two': 2, 'three': 3, 'four': 4,`
+           `'five': 5, 'six': 6, 'seven': 7, 'eight': 8,`
+           `'nine': 9, 'ten': 10}`
 
-print(my_dict)
-# {'one': 1, 'two': 2, 'three': 3, 'four': 4,
-# 'five': 5, 'six': 6, 'seven': 7, 'eight': 8,
-# 'nine': 9, 'ten': 10}
+`print(my_dict)`
+`# {'one': 1, 'two': 2, 'three': 3, 'four': 4,`
+`# 'five': 5, 'six': 6, 'seven': 7, 'eight': 8,`
+`# 'nine': 9, 'ten': 10}`
 
-from sys import getsizeof
-print(getsizeof(my_dict)) # 368
+`from sys import getsizeof`
+`print(getsizeof(my_dict)) # 368`
 
-# in python2 the order is not preserved and the memory footprint is greater
-# https://repl.it/KruM/0
+`# in python2 the order is not preserved and the memory footprint is greater`
+`# https://repl.it/KruM/0`
 
-print(my_dict)
-# {'four': 4, 'seven': 7, 'five': 5, 'three': 3,
-# 'ten': 10, 'eight': 8, 'nine': 9, 'six': 6,
-# 'two': 2, 'one': 1}
+`print(my_dict)`
+`# {'four': 4, 'seven': 7, 'five': 5, 'three': 3,`
+`# 'ten': 10, 'eight': 8, 'nine': 9, 'six': 6,`
+`# 'two': 2, 'one': 1}`
 
-print(getsizeof(my_dict)) # 664
+`print(getsizeof(my_dict)) # 664`
 这个代码片段主要核心有两点：
 
 Python3字典有序。
@@ -72,26 +72,26 @@ One more thing: 看着上图，能想明白Python3的字典是怎么记住键�
 
 二、字典合并语法：
 
-# Given these three dictionaries, create one combined dict:
+`# Given these three dictionaries, create one combined dict:`
 
-get = {'referrer': 'https://talkpython.fm', 'sort': 'newest'}
-post = {'first': 'Tom', 'last': 'Jones', 'sort': 'popular'}
-routes = {'action': 'snippets'}
+`get = {'referrer': 'https://talkpython.fm', 'sort': 'newest'}`
+`post = {'first': 'Tom', 'last': 'Jones', 'sort': 'popular'}`
+`routes = {'action': 'snippets'}`
 
-all_inputs = {**get, **post, **routes}
+`all_inputs = {**get, **post, **routes}`
 
-import json
-output = json.dumps(all_inputs, indent=True)
-print(f'The merged dictionary is {output}.')
+`import json`
+`output = json.dumps(all_inputs, indent=True)`
+`print(f'The merged dictionary is {output}.')`
 
-# Prints:
-# The merged dictionary is {
-#  "referrer": "https://talkpython.fm",
-#  "sort": "popular",
-#  "first": "Tom",
-#  "last": "Jones",
-#  "action": "snippets"
-# }.
+`# Prints:`
+`# The merged dictionary is {`
+`#  "referrer": "https://talkpython.fm",`
+`#  "sort": "popular",`
+`#  "first": "Tom",`
+`#  "last": "Jones",`
+`#  "action": "snippets"`
+`# }.`
 这个代码片段里面，展示了两个Python3的新语法：
 
 字典合并语法：{**get, **post, **routes}
